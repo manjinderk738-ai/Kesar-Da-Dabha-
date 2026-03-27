@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kesar Da Dhaba - Legendary Dal Makhani since 1916. Experience authentic Punjabi cuisine with 12-hour slow-cooked recipes in the heart of Amritsar.">
+    <title>Kesar Da Dhaba | Legendary Since 1916 | Amritsar, Punjab</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #1A1A1A;
+            --deep-black: #0D0D0D;
+            --darker-black: #111111;
+            --saffron: #F4A261;
+            --dark-saffron: #E8913A;
+            --antique-gold: #C8A96E;
+            --parchment: #E8E0D0;
+            --warm-tan: #C8B89A;
+            --warm-white: #FAFAF5;
+            --whatsapp: #25D366;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--charcoal);
+            color: var(--parchment);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--warm-white);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(244, 162, 97, 0.1);
+        }
+
+        .header.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--saffron);
+        }
+
+        .logo-tagline {
+            font-size: 0.75rem;
+            color: var(--antique-gold);
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--parchment);
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--saffron);
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.85rem 1.75rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: var(--charcoal);
+            border-radius: 3px;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-saffron);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--saffron);
+            border: 1.5px solid var(--saffron);
+            border-radius: 3px;
+        }
+
+        .btn-outline:hover {
+            background: var(--saffron);
+            color: var(--charcoal);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--saffron);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Floating Mobile CTA */
+        .floating-cta {
+            display: none;
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 9998;
+            background: var(--saffron);
+            color: var(--charcoal);
+            padding: 1rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(244, 162, 97, 0.4);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(244, 162, 97, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(244, 162, 97, 0.7); }
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 85px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.85));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge-line {
+            width: 80px;
+            height: 1px;
+            background: var(--saffron);
+        }
+
+        .hero-badge-text {
+            color: var(--saffron);
+            font-size: 0.9rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--antique-gold);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .btn {
+            padding: 1.1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Trust Banner */
+        .trust-banner {
+            background: var(--darker-black);
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(244, 162, 97, 0.2);
+            border-bottom: 1px solid rgba(244, 162, 97, 0.2);
+        }
+
+        .trust-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            font-size: 1.05rem;
+        }
+
+        /* Sections */
+        .section {
+            padding: 7rem 2rem;
+        }
+
+        .section-dark {
+            background: var(--darker-black);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-pretitle {
+            color: var(--saffron);
+            font-size: 0.9rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--saffron);
+            margin: 0 auto;
+        }
+
+        /* Story Grid */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .story-image {
+            width: 100%;
+            border: 1px solid rgba(244, 162, 97, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .story-content h3 {
+            color: var(--saffron);
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content p {
+            font-size: 1.15rem;
+            color: var(--warm-tan);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .story-quote {
+            border-left: 4px solid var(--saffron);
+            padding-left: 1.5rem;
+            font-style: italic;
+            color: var(--antique-gold);
+            font-size: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .story-continuation {
+            background: var(--darker-black);
+            padding: 3.5rem;
+            border-left: 4px solid var(--saffron);
+        }
+
+        .story-continuation p {
+            font-size: 1.15rem;
+            color: var(--warm-tan);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 4rem auto 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-item:nth-child(2) {
+            border-left: 1px solid rgba(244, 162, 97, 0.3);
+            border-right: 1px solid rgba(244, 162, 97, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--saffron);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--warm-tan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .menu-card {
+            background: var(--charcoal);
+            border: 1px solid rgba(244, 162, 97, 0.15);
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .menu-card:hover {
+            border-color: var(--saffron);
+            transform: translateY(-8px);
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .menu-card:hover .menu-image {
+            transform: scale(1.08);
+        }
+
+        .menu-content {
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .menu-badge {
+            color: var(--saffron);
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .menu-title {
+            font-size: 1.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .menu-divider {
+            width: 40px;
+            height: 1.5px;
+            background: var(--saffron);
+            margin: 0 auto 1.5rem;
+        }
+
+        .menu-description {
+            color: var(--warm-tan);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+        }
+
+        .menu-cta {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid var(--saffron);
+            color: var(--saffron);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .menu-cta:hover {
+            background: var(--saffron);
+            color: var(--charcoal);
+        }
+
+        /* Location */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 550px;
+            border: 1px solid rgba(244, 162, 97, 0.2);
+            filter: grayscale(80%);
+        }
+
+        .location-info {
+            background: var(--charcoal);
+            padding: 3.5rem;
+        }
+
+        .location-info h3 {
+            font-size: 1.5rem;
+            color: var(--saffron);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-info p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .location-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--darker-black);
+            border: 1px solid rgba(244, 162, 97, 0.2);
+            padding: 4rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--saffron);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            background: var(--charcoal);
+            border: 1px solid rgba(244, 162, 97, 0.2);
+            color: var(--parchment);
+            padding: 1rem 1.25rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--saffron);
+            color: var(--charcoal);
+            border: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background: var(--dark-saffron);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-black);
+            border-top: 1px solid rgba(244, 162, 97, 0.15);
+            padding: 5rem 2rem 2.5rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--saffron);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--saffron);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: #555;
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            .nav-menu { display: none; }
+            .header-cta { display: none; }
+            .menu-toggle { display: block; }
+            .floating-cta { display: block; }
+            .story-grid,
+            .location-grid,
+            .menu-grid,
+            .footer-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .stat-item:nth-child(2) {
+                border: none;
+                border-top: 1px solid rgba(244, 162, 97, 0.3);
+                border-bottom: 1px solid rgba(244, 162, 97, 0.3);
+            }
+            .form-grid { grid-template-columns: 1fr; }
+            .section { padding: 4rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" id="header">
+    <div class="header-content">
+        <div>
+            <div class="logo-text">🏺 KESAR DA DHABA</div>
+            <div class="logo-tagline">Est. 1916 • Amritsar</div>
+        </div>
+
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#story">Our Legacy</a></li>
+                <li><a href="#menu">Signature Dishes</a></li>
+                <li><a href="#location">Find Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-cta">
+            <a href="https://wa.me/911832532227" class="btn btn-outline">💬 WhatsApp</a>
+            <a href="tel:+911832532227" class="btn btn-primary">📞 Reserve Now</a>
+        </div>
+
+        <button class="menu-toggle">☰</button>
+    </div>
+</header>
+
+<!-- Floating Mobile CTA -->
+<a href="tel:+911832532227" class="floating-cta">📞 Call Now</a>
+
+<!-- Hero -->
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1920&q=80" alt="Dal Makhani" class="hero-bg">
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <div class="hero-badge">
+            <div class="hero-badge-line"></div>
+            <div class="hero-badge-text">✦ SINCE 1916 ✦</div>
+            <div class="hero-badge-line"></div>
+        </div>
+
+        <h1>A Legend Since 1916:<br>The Original Taste of Amritsar</h1>
+        <p class="hero-subtitle">"Where every dish tells a story of devotion, tradition, and the soul of Punjab."</p>
+
+        <div class="hero-cta">
+            <a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="btn btn-primary">🍽️ Explore Menu</a>
+            <a href="tel:+911832532227" class="btn btn-outline">📞 Reserve Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Banner -->
+<section class="trust-banner">
+    <div class="trust-content">
+        <div class="trust-item">🏺 108 Years of Legacy</div>
+        <div class="trust-item">⭐ 4.5★ on Zomato</div>
+        <div class="trust-item">🏆 Featured BBC, CNN, Lonely Planet</div>
+        <div class="trust-item">👨‍🍳 5th Generation Recipe</div>
+    </div>
+</section>
+
+<!-- Our Story -->
+<section class="section" id="story">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-pretitle">OUR STORY</div>
+            <h2 class="section-title">A Heritage Written In Flavor</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="story-grid">
+            <div>
+                <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?w=800&q=80" alt="Heritage" class="story-image">
+            </div>
+
+            <div class="story-content">
+                <h3>THE BEGI
