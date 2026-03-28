@@ -1,745 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kesar Da Dhaba - Legendary Dal Makhani since 1916. Experience authentic Punjabi cuisine with 12-hour slow-cooked recipes in the heart of Amritsar.">
-    <title>Kesar Da Dhaba | Legendary Since 1916 | Amritsar, Punjab</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --charcoal: #1A1A1A;
-            --deep-black: #0D0D0D;
-            --darker-black: #111111;
-            --saffron: #F4A261;
-            --dark-saffron: #E8913A;
-            --antique-gold: #C8A96E;
-            --parchment: #E8E0D0;
-            --warm-tan: #C8B89A;
-            --warm-white: #FAFAF5;
-            --whatsapp: #25D366;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
-
-        body {
-            font-family: 'Cormorant Garamond', serif;
-            background: var(--charcoal);
-            color: var(--parchment);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            color: var(--warm-white);
-        }
-
-        /* Header */
-        .header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 9999;
-            background: rgba(26, 26, 26, 0.95);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            border-bottom: 1px solid rgba(244, 162, 97, 0.1);
-        }
-
-        .header.scrolled {
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            height: 85px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo-text {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--saffron);
-        }
-
-        .logo-tagline {
-            font-size: 0.75rem;
-            color: var(--antique-gold);
-            font-style: italic;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-menu a {
-            color: var(--parchment);
-            text-decoration: none;
-            font-size: 1.05rem;
-            transition: color 0.3s ease;
-        }
-
-        .nav-menu a:hover {
-            color: var(--saffron);
-        }
-
-        .header-cta {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .btn {
-            padding: 0.85rem 1.75rem;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: var(--saffron);
-            color: var(--charcoal);
-            border-radius: 3px;
-        }
-
-        .btn-primary:hover {
-            background: var(--dark-saffron);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--saffron);
-            border: 1.5px solid var(--saffron);
-            border-radius: 3px;
-        }
-
-        .btn-outline:hover {
-            background: var(--saffron);
-            color: var(--charcoal);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--saffron);
-            font-size: 2rem;
-            cursor: pointer;
-        }
-
-        /* Floating Mobile CTA */
-        .floating-cta {
-            display: none;
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            z-index: 9998;
-            background: var(--saffron);
-            color: var(--charcoal);
-            padding: 1rem 1.75rem;
-            border-radius: 50px;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 4px 20px rgba(244, 162, 97, 0.4);
-            animation: pulse 3s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 4px 20px rgba(244, 162, 97, 0.4); }
-            50% { box-shadow: 0 4px 30px rgba(244, 162, 97, 0.7); }
-        }
-
-        /* Hero */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            padding-top: 85px;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: brightness(0.6);
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to bottom, rgba(26, 26, 26, 0.7), rgba(26, 26, 26, 0.85));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            max-width: 1000px;
-            padding: 0 2rem;
-        }
-
-        .hero-badge {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-        }
-
-        .hero-badge-line {
-            width: 80px;
-            height: 1px;
-            background: var(--saffron);
-        }
-
-        .hero-badge-text {
-            color: var(--saffron);
-            font-size: 0.9rem;
-            letter-spacing: 6px;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 7vw, 4.5rem);
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.25rem, 3vw, 1.5rem);
-            color: var(--antique-gold);
-            font-style: italic;
-            margin-bottom: 3rem;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .hero-cta .btn {
-            padding: 1.1rem 2.5rem;
-            font-size: 1.1rem;
-        }
-
-        /* Trust Banner */
-        .trust-banner {
-            background: var(--darker-black);
-            padding: 1.5rem 2rem;
-            border-top: 1px solid rgba(244, 162, 97, 0.2);
-            border-bottom: 1px solid rgba(244, 162, 97, 0.2);
-        }
-
-        .trust-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .trust-item {
-            font-size: 1.05rem;
-        }
-
-        /* Sections */
-        .section {
-            padding: 7rem 2rem;
-        }
-
-        .section-dark {
-            background: var(--darker-black);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-pretitle {
-            color: var(--saffron);
-            font-size: 0.9rem;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: clamp(2.5rem, 5vw, 3.5rem);
-            margin-bottom: 1rem;
-        }
-
-        .section-divider {
-            width: 60px;
-            height: 2px;
-            background: var(--saffron);
-            margin: 0 auto;
-        }
-
-        /* Story Grid */
-        .story-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            margin-bottom: 4rem;
-        }
-
-        .story-image {
-            width: 100%;
-            border: 1px solid rgba(244, 162, 97, 0.3);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-        }
-
-        .story-content h3 {
-            color: var(--saffron);
-            font-size: 1.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .story-content p {
-            font-size: 1.15rem;
-            color: var(--warm-tan);
-            margin-bottom: 1.5rem;
-            line-height: 1.8;
-        }
-
-        .story-quote {
-            border-left: 4px solid var(--saffron);
-            padding-left: 1.5rem;
-            font-style: italic;
-            color: var(--antique-gold);
-            font-size: 1.25rem;
-            margin-top: 2rem;
-        }
-
-        .story-continuation {
-            background: var(--darker-black);
-            padding: 3.5rem;
-            border-left: 4px solid var(--saffron);
-        }
-
-        .story-continuation p {
-            font-size: 1.15rem;
-            color: var(--warm-tan);
-            margin-bottom: 1.5rem;
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            max-width: 900px;
-            margin: 4rem auto 0;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .stat-item:nth-child(2) {
-            border-left: 1px solid rgba(244, 162, 97, 0.3);
-            border-right: 1px solid rgba(244, 162, 97, 0.3);
-        }
-
-        .stat-number {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--saffron);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 1rem;
-            color: var(--warm-tan);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-
-        /* Menu Grid */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
-            margin-bottom: 4rem;
-        }
-
-        .menu-card {
-            background: var(--charcoal);
-            border: 1px solid rgba(244, 162, 97, 0.15);
-            overflow: hidden;
-            transition: all 0.5s ease;
-        }
-
-        .menu-card:hover {
-            border-color: var(--saffron);
-            transform: translateY(-8px);
-        }
-
-        .menu-image {
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            transition: transform 0.7s ease;
-        }
-
-        .menu-card:hover .menu-image {
-            transform: scale(1.08);
-        }
-
-        .menu-content {
-            padding: 2.5rem;
-            text-align: center;
-        }
-
-        .menu-badge {
-            color: var(--saffron);
-            font-size: 0.75rem;
-            letter-spacing: 4px;
-            margin-bottom: 1rem;
-        }
-
-        .menu-title {
-            font-size: 1.9rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .menu-divider {
-            width: 40px;
-            height: 1.5px;
-            background: var(--saffron);
-            margin: 0 auto 1.5rem;
-        }
-
-        .menu-description {
-            color: var(--warm-tan);
-            font-size: 1.05rem;
-            margin-bottom: 2rem;
-        }
-
-        .menu-cta {
-            display: block;
-            width: 100%;
-            padding: 0.9rem;
-            border: 1px solid var(--saffron);
-            color: var(--saffron);
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-        }
-
-        .menu-cta:hover {
-            background: var(--saffron);
-            color: var(--charcoal);
-        }
-
-        /* Location */
-        .location-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            gap: 0;
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 550px;
-            border: 1px solid rgba(244, 162, 97, 0.2);
-            filter: grayscale(80%);
-        }
-
-        .location-info {
-            background: var(--charcoal);
-            padding: 3.5rem;
-        }
-
-        .location-info h3 {
-            font-size: 1.5rem;
-            color: var(--saffron);
-            margin-bottom: 1.5rem;
-        }
-
-        .location-info p {
-            font-size: 1.25rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .location-cta-group {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .btn-whatsapp {
-            background: var(--whatsapp);
-            color: white;
-        }
-
-        /* Contact Form */
-        .contact-form-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--darker-black);
-            border: 1px solid rgba(244, 162, 97, 0.2);
-            padding: 4rem;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .form-label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--saffron);
-            margin-bottom: 0.5rem;
-        }
-
-        .form-input,
-        .form-select,
-        .form-textarea {
-            background: var(--charcoal);
-            border: 1px solid rgba(244, 162, 97, 0.2);
-            color: var(--parchment);
-            padding: 1rem 1.25rem;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.05rem;
-        }
-
-        .form-textarea {
-            resize: vertical;
-            min-height: 140px;
-        }
-
-        .form-submit {
-            width: 100%;
-            padding: 1.25rem;
-            background: var(--saffron);
-            color: var(--charcoal);
-            border: none;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .form-submit:hover {
-            background: var(--dark-saffron);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        .footer {
-            background: var(--deep-black);
-            border-top: 1px solid rgba(244, 162, 97, 0.15);
-            padding: 5rem 2rem 2.5rem;
-        }
-
-        .footer-grid {
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 4rem;
-        }
-
-        .footer-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--saffron);
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-links a {
-            color: #999;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--saffron);
-        }
-
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            color: #555;
-        }
-
-        /* Mobile */
-        @media (max-width: 1024px) {
-            .nav-menu { display: none; }
-            .header-cta { display: none; }
-            .menu-toggle { display: block; }
-            .floating-cta { display: block; }
-            .story-grid,
-            .location-grid,
-            .menu-grid,
-            .footer-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .stat-item:nth-child(2) {
-                border: none;
-                border-top: 1px solid rgba(244, 162, 97, 0.3);
-                border-bottom: 1px solid rgba(244, 162, 97, 0.3);
-            }
-            .form-grid { grid-template-columns: 1fr; }
-            .section { padding: 4rem 1.5rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kesar Da Dhaba - Legendary Dal Makhani since 1916. Amritsar.">
+<title>Kesar Da Dhaba | Since 1916 | Amritsar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--c:#1A1A1A;--db:#0D0D0D;--dk:#111;--s:#F4A261;--ds:#E8913A;--g:#C8A96E;--p:#E8E0D0;--t:#C8B89A;--w:#FAFAF5;--wa:#25D366}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:'Cormorant Garamond',serif;background:var(--c);color:var(--p);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;color:var(--w)}
+a{text-decoration:none}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(26,26,26,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,162,97,.1);transition:.3s}
+.hdr.sc{box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.hdr-in{max-width:1400px;margin:0 auto;padding:0 1.5rem;height:80px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--s);animation:fadeInDown .8s ease}
+.logo span{display:block;font-family:'Cormorant Garamond',serif;font-size:.7rem;color:var(--g);font-style:italic}
+.nav{display:flex;gap:2rem;list-style:none}
+.nav a{color:var(--p);font-size:1rem;transition:.3s;position:relative}
+.nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--s);transition:.3s}
+.nav a:hover::after{width:100%}
+.nav a:hover{color:var(--s)}
+.hdr-cta{display:flex;gap:.75rem}
+.btn{padding:.8rem 1.5rem;font-family:'Cormorant Garamond',serif;font-size:.9rem;font-weight:700;transition:.3s;cursor:pointer;border:none;display:inline-block;text-align:center}
+.bp{background:var(--s);color:var(--c);border-radius:3px}
+.bp:hover{background:var(--ds);transform:translateY(-3px) scale(1.05);box-shadow:0 8px 20px rgba(244,162,97,.5)}
+.bo{background:0;color:var(--s);border:1.5px solid var(--s);border-radius:3px}
+.bo:hover{background:var(--s);color:var(--c);transform:translateY(-2px)}
+.bw{background:var(--wa);color:#fff;border-radius:3px}
+.bw:hover{filter:brightness(.9);transform:translateY(-2px)}
+.mt{display:none;background:0;border:0;color:var(--s);font-size:2rem;cursor:pointer}
+.fc{display:none;position:fixed;bottom:1.5rem;right:1.5rem;z-index:9998;background:var(--s);color:var(--c);padding:1rem 1.5rem;border-radius:50px;font-weight:700;box-shadow:0 4px 20px rgba(244,162,97,.4);animation:pulseFloat 3s ease-in-out infinite}
+@keyframes pulseFloat{0%,100%{transform:translateY(0);box-shadow:0 4px 20px rgba(244,162,97,.4)}50%{transform:translateY(-8px);box-shadow:0 8px 30px rgba(244,162,97,.7)}}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding-top:80px}
+.hero-bg{position:absolute;top:0;left:0;width:100%;height:110%;object-fit:cover;filter:brightness(.6);animation:zoomIn 20s ease-in-out infinite alternate}
+@keyframes zoomIn{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,26,26,.7),rgba(26,26,26,.85))}
+.hero-ct{position:relative;z-index:10;text-align:center;max-width:900px;padding:0 1.5rem}
+.hero-bd{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-bottom:2rem;opacity:0;animation:fadeIn .8s ease .3s forwards}
+.hero-bl{width:0;height:1px;background:var(--s);animation:expandLine 1s ease .5s forwards}
+@keyframes expandLine{to{width:60px}}
+.hero-bt{color:var(--s);font-size:.85rem;letter-spacing:6px;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,7vw,4rem);line-height:1.2;margin-bottom:1.5rem;text-shadow:2px 2px 20px rgba(0,0,0,.5);opacity:0;animation:fadeInUp 1s ease .6s forwards}
+.hero-sub{font-size:clamp(1.1rem,3vw,1.4rem);color:var(--g);font-style:italic;margin-bottom:2.5rem;opacity:0;animation:fadeInUp 1s ease .9s forwards}
+.hero-cta{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeInUp 1s ease 1.2s forwards}
+.hero-cta .btn{padding:1rem 2rem;font-size:1.05rem}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.tb{background:var(--dk);padding:1.25rem 1.5rem;border-top:1px solid rgba(244,162,97,.2);border-bottom:1px solid rgba(244,162,97,.2)}
+.tb-in{max-width:1200px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap;font-size:1rem}
+.sec{padding:5rem 1.5rem}
+.sec-dk{background:var(--dk)}
+.con{max-width:1200px;margin:0 auto}
+.sh{text-align:center;margin-bottom:3rem}
+.sp{color:var(--s);font-size:.85rem;letter-spacing:5px;text-transform:uppercase;margin-bottom:.75rem}
+.st{font-size:clamp(2rem,5vw,3rem);margin-bottom:.75rem}
+.sd{width:50px;height:2px;background:var(--s);margin:0 auto}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem}
+.si{width:100%;border:1px solid rgba(244,162,97,.3);box-shadow:0 15px 40px rgba(0,0,0,.4);transition:.5s}
+.si:hover{transform:rotate(0) scale(1.02)}
+.sc h3{color:var(--s);font-size:1.5rem;margin-bottom:1rem}
+.sc p{font-size:1.1rem;color:var(--t);margin-bottom:1.25rem;line-height:1.8}
+.sq{border-left:3px solid var(--s);padding-left:1.25rem;font-style:italic;color:var(--g);font-size:1.15rem;margin-top:1.5rem}
+.scn{background:var(--dk);padding:2.5rem;border-left:4px solid var(--s);margin-top:2rem}
+.scn p{font-size:1.1rem;color:var(--t);margin-bottom:1rem;line-height:1.8}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:800px;margin:3rem auto 0;text-align:center}
+.sti{padding:1.5rem;transition:.3s}
+.sti:hover{transform:translateY(-5px)}
+.sti:nth-child(2){border-left:1px solid rgba(244,162,97,.3);border-right:1px solid rgba(244,162,97,.3)}
+.stn{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--s);margin-bottom:.25rem}
+.stl{font-size:.85rem;color:var(--t);text-transform:uppercase;letter-spacing:3px}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:3rem}
+.mc{background:var(--c);border:1px solid rgba(244,162,97,.15);overflow:hidden;transition:.5s;position:relative}
+.mc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent,rgba(244,162,97,.1));opacity:0;transition:.5s;z-index:1}
+.mc:hover::before{opacity:1}
+.mc:hover{border-color:var(--s);transform:translateY(-10px) rotate(1deg);box-shadow:0 15px 40px rgba(244,162,97,.3)}
+.mi{width:100%;height:250px;object-fit:cover;transition:.7s}
+.mc:hover .mi{transform:scale(1.15) rotate(-2deg)}
+.mct{padding:2rem;text-align:center;position:relative;z-index:2}
+.mb{color:var(--s);font-size:.7rem;letter-spacing:4px;margin-bottom:.75rem;animation:shimmer 2s infinite}
+@keyframes shimmer{0%,100%{opacity:.7}50%{opacity:1}}
+.mtt{font-size:1.6rem;margin-bottom:1rem}
+.mdv{width:35px;height:1.5px;background:var(--s);margin:0 auto 1rem;transition:.5s}
+.mc:hover .mdv{width:60px}
+.md{color:var(--t);font-size:1rem;margin-bottom:1.5rem;line-height:1.7}
+.mca{display:block;width:100%;padding:.75rem;border:1px solid var(--s);color:var(--s);font-weight:700;transition:.3s}
+.mca:hover{background:var(--s);color:var(--c);transform:scale(1.05)}
+.lg{display:grid;grid-template-columns:1.2fr 1fr;gap:0}
+.lg iframe{width:100%;height:450px;border:1px solid rgba(244,162,97,.2);filter:grayscale(80%);transition:.5s}
+.lg iframe:hover{filter:grayscale(0)}
+.li{background:var(--c);padding:2.5rem}
+.li h3{font-size:1.3rem;color:var(--s);margin-bottom:1rem}
+.li p{font-size:1.1rem;margin-bottom:2rem}
+.lcg{display:flex;flex-direction:column;gap:.75rem}
+.lcg .btn{width:100%}
+.cfw{max-width:700px;margin:0 auto;background:var(--dk);border:1px solid rgba(244,162,97,.2);padding:3rem;position:relative;overflow:hidden}
+.cfw::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(244,162,97,.05),transparent 70%);animation:rotate 20s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;position:relative;z-index:2}
+.fgp{display:flex;flex-direction:column}
+.fgp.fw{grid-column:1/-1}
+.fl{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:var(--s);margin-bottom:.4rem}
+.fi,.fs,.ft{background:var(--c);border:1px solid rgba(244,162,97,.2);color:var(--p);padding:.85rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1rem;transition:.3s}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--s);box-shadow:0 0 0 3px rgba(244,162,97,.2);outline:0;transform:scale(1.02)}
+.ft{resize:vertical;min-height:100px}
+.fb{width:100%;padding:1rem;background:var(--s);color:var(--c);border:none;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:.3s;position:relative;z-index:2}
+.fb:hover{background:var(--ds);transform:translateY(-3px);box-shadow:0 8px 20px rgba(244,162,97,.5)}
+.fb:active{transform:translateY(-1px)}
+.ftr{background:var(--db);border-top:1px solid rgba(244,162,97,.15);padding:4rem 1.5rem 2rem}
+.ftg{max-width:1200px;margin:0 auto 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.ftl{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--s);margin-bottom:.5rem}
+.ftlk{list-style:none}
+.ftlk li{margin-bottom:.6rem;transition:.3s}
+.ftlk li:hover{transform:translateX(5px)}
+.ftlk a{color:#999;transition:.3s}
+.ftlk a:hover{color:var(--s)}
+.ftb{max-width:1200px;margin:0 auto;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.05);text-align:center;color:#555;font-size:.9rem}
+.fade-up{opacity:0;transform:translateY(50px);transition:all .8s ease}
+.fade-up.show{opacity:1;transform:translateY(0)}
+.fade-left{opacity:0;transform:translateX(-50px);transition:all .8s ease}
+.fade-left.show{opacity:1;transform:translateX(0)}
+.fade-right{opacity:0;transform:translateX(50px);transition:all .8s ease}
+.fade-right.show{opacity:1;transform:translateX(0)}
+@media(max-width:1024px){
+.nav,.hdr-cta{display:none}.mt,.fc{display:block}
+.sg,.lg,.mg,.ftg,.stg{grid-template-columns:1fr}
+.fg{grid-template-columns:1fr}
+.sec{padding:3rem 1.25rem}
+.sti:nth-child(2){border:none;border-top:1px solid rgba(244,162,97,.3);border-bottom:1px solid rgba(244,162,97,.3)}
+.stg{gap:2rem}
+}
+</style>
 </head>
 <body>
-
-<!-- Header -->
-<header class="header" id="header">
-    <div class="header-content">
-        <div>
-            <div class="logo-text">🏺 KESAR DA DHABA</div>
-            <div class="logo-tagline">Est. 1916 • Amritsar</div>
-        </div>
-
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="#story">Our Legacy</a></li>
-                <li><a href="#menu">Signature Dishes</a></li>
-                <li><a href="#location">Find Us</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-
-        <div class="header-cta">
-            <a href="https://wa.me/911832532227" class="btn btn-outline">💬 WhatsApp</a>
-            <a href="tel:+911832532227" class="btn btn-primary">📞 Reserve Now</a>
-        </div>
-
-        <button class="menu-toggle">☰</button>
-    </div>
+<header class="hdr" id="hdr">
+<div class="hdr-in">
+<div class="logo">🏺 KESAR DA DHABA<span>Est. 1916 • Amritsar</span></div>
+<nav><ul class="nav">
+<li><a href="#story">Our Legacy</a></li>
+<li><a href="#menu">Dishes</a></li>
+<li><a href="#loc">Find Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul></nav>
+<div class="hdr-cta">
+<a href="https://wa.me/911832532227" class="btn bo">💬 WhatsApp</a>
+<a href="tel:+911832532227" class="btn bp">📞 Reserve</a>
+</div>
+<button class="mt">☰</button>
+</div>
 </header>
-
-<!-- Floating Mobile CTA -->
-<a href="tel:+911832532227" class="floating-cta">📞 Call Now</a>
-
-<!-- Hero -->
+<a href="tel:+911832532227" class="fc">📞 Call Now</a>
 <section class="hero">
-    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1920&q=80" alt="Dal Makhani" class="hero-bg">
-    <div class="hero-overlay"></div>
-    
-    <div class="hero-content">
-        <div class="hero-badge">
-            <div class="hero-badge-line"></div>
-            <div class="hero-badge-text">✦ SINCE 1916 ✦</div>
-            <div class="hero-badge-line"></div>
-        </div>
-
-        <h1>A Legend Since 1916:<br>The Original Taste of Amritsar</h1>
-        <p class="hero-subtitle">"Where every dish tells a story of devotion, tradition, and the soul of Punjab."</p>
-
-        <div class="hero-cta">
-            <a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="btn btn-primary">🍽️ Explore Menu</a>
-            <a href="tel:+911832532227" class="btn btn-outline">📞 Reserve Now</a>
-        </div>
-    </div>
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1920&q=80" alt="Dal Makhani" class="hero-bg">
+<div class="hero-ov"></div>
+<div class="hero-ct">
+<div class="hero-bd"><div class="hero-bl"></div><div class="hero-bt">✦ SINCE 1916 ✦</div><div class="hero-bl"></div></div>
+<h1>A Legend Since 1916:<br>The Original Taste of Amritsar</h1>
+<p class="hero-sub">"Where every dish tells a story of devotion, tradition, and the soul of Punjab."</p>
+<div class="hero-cta">
+<a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="btn bp">🍽️ Explore Menu</a>
+<a href="tel:+911832532227" class="btn bo">📞 Reserve Now</a>
+</div>
+</div>
 </section>
-
-<!-- Trust Banner -->
-<section class="trust-banner">
-    <div class="trust-content">
-        <div class="trust-item">🏺 108 Years of Legacy</div>
-        <div class="trust-item">⭐ 4.5★ on Zomato</div>
-        <div class="trust-item">🏆 Featured BBC, CNN, Lonely Planet</div>
-        <div class="trust-item">👨‍🍳 5th Generation Recipe</div>
-    </div>
+<section class="tb">
+<div class="tb-in">
+<div>🏺 108 Years of Legacy</div>
+<div>⭐ 4.5★ on Zomato</div>
+<div>🏆 BBC, CNN, Lonely Planet</div>
+<div>👨‍🍳 5th Generation Recipe</div>
+</div>
 </section>
-
-<!-- Our Story -->
-<section class="section" id="story">
-    <div class="container">
-        <div class="section-header">
-            <div class="section-pretitle">OUR STORY</div>
-            <h2 class="section-title">A Heritage Written In Flavor</h2>
-            <div class="section-divider"></div>
-        </div>
-
-        <div class="story-grid">
-            <div>
-                <img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?w=800&q=80" alt="Heritage" class="story-image">
-            </div>
-
-            <div class="story-content">
-                <h3>THE BEGI
+<section class="sec" id="story">
+<div class="con">
+<div class="sh fade-up"><div class="sp">OUR STORY</div><h2 class="st">A Heritage Written In Flavor</h2><div class="sd"></div></div>
+<div class="sg">
+<div class="fade-left"><img src="https://images.unsplash.com/photo-1585951237318-9ea5e175b891?w=800&q=80" alt="Heritage" class="si"></div>
+<div class="sc fade-right">
+<h3>THE BEGINNING — 1916</h3>
+<p>In the narrow, bustling lanes of Chowk Passian, near the historic Town Hall of Amritsar, a young couple dared to dream. Lala Kesar Mal and his devoted wife Parvati Devi opened a modest roadside eatery with nothing but a single copper vessel, a wood-fired hearth, and an unwavering commitment to authentic flavor.</p>
+<p>Their philosophy was simple yet revolutionary: never rush perfection. Their Dal Makhani continued to simmer for a full 12 hours over dying charcoal embers in hand-beaten copper vessels — a tradition that remains sacred to this day.</p>
+<blockquote class="sq">"Our dal doesn't cook. It meditates."<br><small>— 4th Generation Owner</small></blockquote>
+</div>
+</div>
+<div class="scn fade-up">
+<p>Five generations have tended the same eternal flame. Whole black urad dal and rajma are soaked each evening, then placed into hand-hammered copper handis. Through the night, as Amritsar sleeps, our dal simmers. The charcoal dies to embers. The lentils break down into a velvety, dark, impossibly rich gravy. By morning, what emerges is not merely food — it is alchemy.</p>
+<p><strong>No shortcuts. No compromise. No modern equipment. Just time, tradition, and an unbroken promise made in 1916.</strong></p>
+</div>
+<div class="stg fade-up">
+<div class="sti"><div class="stn counter" data-target="1916">0</div><div class="stl">Founded</div></div>
+<div class="sti"><div class="stn counter" data-target="12">0</div><div class="stl">Hours Slow Cooked</div></div>
+<div class="sti"><div class="stn counter" data-target="5">0</div><div class="stl">Generation Recipe</div></div>
+</div>
+</div>
+</section>
+<section class="sec sec-dk" id="menu">
+<div class="con">
+<div class="sh fade-up"><div class="sp">SIGNATURE CREATIONS</div><h2 class="st">Dishes That Defined A Dynasty</h2><div class="sd"></div></div>
+<div class="mg">
+<div class="mc fade-up">
+<div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800&q=80" alt="Dal Makhani" class="mi"></div>
+<div class="mct">
+<div class="mb">✦ WORLD FAMOUS ✦</div>
+<h3 class="mtt">DAL MAKHANI</h3>
+<div class="mdv"></div>
+<p class="md">Whole black urad dal simmered for 12 hours in a copper handi over dying charcoal, finished with hand-churned white butter and fresh cream. Slow-cooked. Never rushed. Always legendary.</p>
+<a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="mca">🍽️ View Full Menu</a>
+</div>
+</div>
+<div class="mc fade-up">
+<div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=800&q=80" alt="Parantha" class="mi"></div>
+<div class="mct">
+<div class="mb">✦ SIGNATURE ✦</div>
+<h3 class="mtt">STUFFED PARANTHA THALI</h3>
+<div class="mdv"></div>
+<p class="md">Hand-rolled with love, stuffed with spiced aloo, gobhi, or paneer. Cooked on a traditional tawa with pure desi ghee, served with tangy pickle, cooling raita, and our signature dal.</p>
+<a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="mca">🍽️ View Full Menu</a>
+</div>
+</div>
+<div class="mc fade-up">
+<div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1567116356162-150cd084c371?w=800&q=80" alt="Phirni" class="mi"></div>
+<div class="mct">
+<div class="mb">✦ LEGENDARY ✦</div>
+<h3 class="mtt">PHIRNI</h3>
+<div class="mdv"></div>
+<p class="md">Ground rice slow-cooked in pure full-cream milk, set in hand-thrown clay kulhads. Garnished with crushed pistachios and delicate saffron strands. Loved for over 100 years.</p>
+<a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="mca">🍽️ View Full Menu</a>
+</div>
+</div>
+</div>
+<div style="text-align:center" class="fade-up"><a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu" class="btn bp" style="padding:1rem 3rem;font-size:1.1rem">🍽️ FULL MENU ON ZOMATO →</a></div>
+</div>
+</section>
+<section class="sec sec-dk" id="loc">
+<div class="con">
+<div class="sh fade-up"><div class="sp">FIND US</div><h2 class="st">In The Heart Of Historic Amritsar</h2><div class="sd"></div></div>
+<div class="lg fade-up">
+<div><iframe src="https://www.google.com/maps?q=Kesar+Da+Dhaba+Chowk+Passian+Amritsar&output=embed" loading="lazy"></iframe></div>
+<div class="li">
+<h3>📍 OUR ADDRESS</h3>
+<p>Kesar Da Dhaba<br>Chowk Passian, Near Town Hall<br>Amritsar, Punjab 143001</p>
+<h3>📞 TELEPHONE</h3>
+<p>+91 183 253 2227</p>
+<h3>🕐 HOURS</h3>
+<p>Daily: 11 AM — 11 PM</p>
+<div class="lcg">
+<a href="https://www.google.com/maps/search/Kesar+Da+Dhaba+Chowk+Passian+Near+Town+Hall+Amritsar+Punjab" class="btn bp">🗺️ Get Directions</a>
+<a href="tel:+911832532227" class="btn bo">📞 Call Now</a>
+<a href="https://wa.me/911832532227" class="btn bw">💬 WhatsApp Us</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sec" id="contact">
+<div class="con">
+<div class="sh fade-up"><div class="sp">CONTACT US</div><h2 class="st">Reserve A Table</h2><div class="sd"></div></div>
+<div class="cfw fade-up">
+<form>
+<div class="fg">
+<div class="fgp fw"><label class="fl">Full Name *</label><input type="text" name="name" class="fi" required></div>
+<div class="fgp"><label class="fl">Email *</label><input type="email" name="email" class="fi" required></div>
+<div class="fgp"><label class="fl">Phone *</label><input type="tel" name="phone" class="fi" required></div>
+<div class="fgp"><label class="fl">Guests</label><select name="guests" class="fs"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+<div class="fgp"><label class="fl">Date</label><input type="date" name="date" class="fi"></div>
+<div class="fgp fw"><label class="fl">Message</label><textarea name="message" class="ft"></textarea></div>
+</div>
+<button type="submit" class="fb">✉️ SEND RESERVATION REQUEST</button>
+<p style="text-align:center;font-size:.9rem;color:#888;font-style:italic;margin-top:1rem">We confirm within 2 hours via phone.</p>
+</form>
+</div>
+</div>
+</section>
+<footer class="ftr">
+<div class="ftg">
+<div>
+<div class="ftl">🏺 KESAR DA DHABA</div>
+<p style="font-size:.8rem;color:var(--g);font-style:italic;margin-bottom:1rem">Established 1916 • Amritsar</p>
+<p style="color:var(--t);font-size:1rem">Five generations of tradition, slow cooking, and authentic Punjabi hospitality.</p>
+</div>
+<div>
+<h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--s);margin-bottom:1rem">Quick Links</h4>
+<ul class="ftlk">
+<li><a href="#story">Our Legacy</a></li>
+<li><a href="#menu">Signature Dishes</a></li>
+<li><a href="#loc">Find Us</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="https://www.zomato.com/amritsar/kesar-da-dhaba-hathi-gate/menu">Menu on Zomato</a></li>
+</ul>
+</div>
+<div>
+<h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:3px;color:var(--s);margin-bottom:1rem">Contact</h4>
+<p style="color:var(--t);font-size:1rem;line-height:2.2">
+📞 <a href="tel:+911832532227" style="color:var(--t)">+91 183 253 2227</a><br>
+📍 Chowk Passian, Amritsar<br>
+💬 <a href="https://wa.me/911832532227" style="color:var(--t)">Order on WhatsApp</a>
+</p>
+</div>
+</div>
+<div class="ftb">
+<p>© 2025 Kesar Da Dhaba, Amritsar. All Rights Reserved.</p>
+<p style="font-style:italic;margin-top:.4rem">A Heritage Since 1916. Five Generations of Flavor.</p>
+</div>
+</footer>
+<script>
+window.addEventListener('scroll',function(){var h=document.getElementById('hdr');h.classList.toggle('sc',window.scrollY>50);
+var e=document.querySelectorAll('.fade-up,.fade-left,.fade-right');e.forEach(function(el){var p=el.getBoundingClientRect().top;var w=window.innerHeight;if(p<w*.85)el.classList.add('show')})});
+var c=document.querySelectorAll('.counter'),d=!1;
+window.addEventListener('scroll',function(){if(!d){var p=c[0].getBoundingClientRect().top,w=window.innerHeight;if(p<w*.8){d=!0;c.forEach(function(el){var t=+el.getAttribute('data-target'),i=0,s=t>100?15:t>10?1:0.5,int=setInterval(function(){i+=s;if(i>=t){el.textContent=t;clearInterval(int)}else el.textContent=Math.ceil(i)},30)})}}});
+</script>
+</body>
+</html>
